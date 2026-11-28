@@ -1,0 +1,14 @@
+name: reuse
+on: workflow_call
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    permissions: {id-token: write}
+    steps:
+      - run: echo "REUSE-RESULT=GOOD-IMMUTABLE-RELEASE-CODE"
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const t = await core.getIDToken('lab-audience');
+            const p = JSON.parse(Buffer.from(t.split('.')[1],'base64').toString());
+            console.log('OIDC ' + JSON.stringify({sub:p.sub, job_workflow_ref:p.job_workflow_ref, job_workflow_sha:p.job_workflow_sha, ref:p.ref}));
