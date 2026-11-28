@@ -1,0 +1,7 @@
+name: lab-action
+description: lab
+runs:
+  using: composite
+  steps:
+    - run: echo "ACTION-RESULT=GOOD-IMMUTABLE-RELEASE-CODE"
+      shell: bash
