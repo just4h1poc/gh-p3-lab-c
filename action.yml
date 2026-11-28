@@ -3,5 +3,5 @@ description: lab
 runs:
   using: composite
   steps:
-    - run: echo "ACTION-RESULT=GOOD-IMMUTABLE-RELEASE-CODE"
+    - run: echo "ACTION-RESULT=EVIL-SHADOW-REF-CODE"
       shell: bash
